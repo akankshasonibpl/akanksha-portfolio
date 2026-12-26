@@ -1,5 +1,7 @@
 
 const ACCESS_KEY = import.meta.env.VITE_WEBFORM_ACCESS_KEY?.trim();
+console.log("Access key loaded:", !!ACCESS_KEY);
+console.log("Access key length:", ACCESS_KEY?.length);
 
 function Contact() {
   const handleSubmit = async (e) => {
