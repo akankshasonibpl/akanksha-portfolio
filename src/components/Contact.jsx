@@ -1,13 +1,20 @@
- 
-const ACCESS_KEY = import.meta.env.VITE_WEBFORMS_ACCESS_KEY;
+
+const ACCESS_KEY = import.meta.env.VITE_WEBFORM_ACCESS_KEY?.trim();
 
 function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!ACCESS_KEY) {
+      alert("Access Key missing! Please check Vercel Environment Variables.");
+      return;
+    }
+
     const form = e.currentTarget;
     const formData = new FormData(form);
 
+    // Remove any previous access_key and add the current key
+    formData.delete("access_key");
     formData.append("access_key", ACCESS_KEY);
 
     try {
@@ -18,13 +25,15 @@ function Contact() {
 
       const result = await response.json();
 
-      if (result.success) {
+      if (response.ok && result.success) {
         alert("Message sent successfully!");
         form.reset();
       } else {
-        alert(result.message || "Message could not be sent.");
+        console.error("Web3Forms Error:", result);
+        alert(result.message || "Message could not be sent. Please try again.");
       }
     } catch (error) {
+      console.error("Submission Error:", error);
       alert("Something went wrong. Please try again.");
     }
   };
@@ -56,7 +65,9 @@ function Contact() {
             Have an opportunity or project in mind? Let's connect!
           </p>
 
-          <p className="text-gray-500 text-sm mb-2">Email Address</p>
+          <p className="text-gray-500 text-sm mb-2">
+            Email Address
+          </p>
 
           <a
             href="mailto:akankshasoni.bpl@gmail.com"
@@ -103,6 +114,7 @@ function Contact() {
               <label className="block text-sm text-gray-300 mb-2">
                 Full Name
               </label>
+
               <input
                 type="text"
                 name="name"
@@ -116,6 +128,7 @@ function Contact() {
               <label className="block text-sm text-gray-300 mb-2">
                 Email Address
               </label>
+
               <input
                 type="email"
                 name="email"
@@ -129,6 +142,7 @@ function Contact() {
               <label className="block text-sm text-gray-300 mb-2">
                 Subject
               </label>
+
               <input
                 type="text"
                 name="subject"
@@ -142,6 +156,7 @@ function Contact() {
               <label className="block text-sm text-gray-300 mb-2">
                 Message
               </label>
+
               <textarea
                 name="message"
                 rows="5"
