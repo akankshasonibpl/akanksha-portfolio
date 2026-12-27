@@ -1,5 +1,8 @@
- 
+ ```jsx
 function Contact() {
+  const gmailLink =
+    "https://mail.google.com/mail/?view=cm&to=akankshasoni.bpl@gmail.com";
+
   return (
     <section id="contact" className="max-w-6xl mx-auto px-6 py-24">
 
@@ -31,7 +34,9 @@ function Contact() {
           </p>
 
           <a
-            href="mailto:akankshasoni.bpl@gmail.com"
+            href={gmailLink}
+            target="_blank"
+            rel="noopener noreferrer"
             className="text-purple-400 hover:text-purple-300"
           >
             akankshasoni.bpl@gmail.com
@@ -69,7 +74,9 @@ function Contact() {
           </p>
 
           <a
-            href="mailto:akankshasoni.bpl@gmail.com"
+            href={gmailLink}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-block bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-lg transition"
           >
             Contact Me →
