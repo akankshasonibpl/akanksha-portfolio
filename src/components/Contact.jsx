@@ -1,11 +1,12 @@
- ```jsx
-function Contact() {
+ function Contact() {
   const gmailLink =
     "https://mail.google.com/mail/?view=cm&to=akankshasoni.bpl@gmail.com";
 
   return (
-    <section id="contact" className="max-w-6xl mx-auto px-6 py-24">
-
+    <section
+      id="contact"
+      className="relative z-20 max-w-6xl mx-auto px-6 py-24"
+    >
       <div className="flex flex-wrap items-center gap-4 mb-12">
         <p className="text-purple-400 uppercase tracking-[4px] text-sm">
           Contact
@@ -17,7 +18,6 @@ function Contact() {
       </div>
 
       <div className="grid md:grid-cols-2 gap-12">
-
         <div>
           <h3 className="text-2xl font-semibold mb-6">
             Let's Connect
@@ -37,7 +37,7 @@ function Contact() {
             href={gmailLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-purple-400 hover:text-purple-300"
+            className="relative z-30 text-purple-400 hover:text-purple-300"
           >
             akankshasoni.bpl@gmail.com
           </a>
@@ -46,7 +46,7 @@ function Contact() {
             <a
               href="https://github.com/akankshasonibpl"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="hover:text-purple-400"
             >
               GitHub ↗
@@ -55,7 +55,7 @@ function Contact() {
             <a
               href="https://www.linkedin.com/in/akanksha-soni-138841144/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="hover:text-purple-400"
             >
               LinkedIn ↗
@@ -63,7 +63,7 @@ function Contact() {
           </div>
         </div>
 
-        <div className="bg-[#15151f] border border-white/10 rounded-2xl p-8">
+        <div className="relative z-30 bg-[#15151f] border border-white/10 rounded-2xl p-8">
           <h3 className="text-2xl font-semibold mb-4">
             Have an Opportunity?
           </h3>
@@ -77,12 +77,11 @@ function Contact() {
             href={gmailLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-lg transition"
+            className="inline-block bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-lg transition cursor-pointer"
           >
             Contact Me →
           </a>
         </div>
-
       </div>
     </section>
   );
